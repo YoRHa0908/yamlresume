@@ -22,7 +22,10 @@
  * IN THE SOFTWARE.
  */
 
-import { LocaleLanguage } from '@yamlresume/core'
+import {
+  LocaleLanguageOption,
+  getLocaleLanguageOptionDetail,
+} from '@yamlresume/core'
 import { Command } from 'commander'
 import { markdownTable } from 'markdown-table'
 
@@ -37,9 +40,9 @@ import { markdownTable } from 'markdown-table'
 export function listLanguages() {
   return markdownTable([
     ['Language Code', 'Language Name'],
-    ...Object.entries(LocaleLanguage).map(([key, value]) => [
-      String(key),
-      String(value),
+    ...Object.values(LocaleLanguageOption).map((value) => [
+      value,
+      getLocaleLanguageOptionDetail(value).name,
     ]),
   ])
 }
