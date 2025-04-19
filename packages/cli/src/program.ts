@@ -27,6 +27,7 @@ import { Command } from 'commander'
 import packageJson from '../package.json' with { type: 'json' }
 import { compileCommand } from './commands/compile'
 import { languagesCommand } from './commands/languages'
+import { templatesCommand } from './commands/templates'
 
 export const program = new Command()
 
@@ -45,3 +46,4 @@ program
 
 program.addCommand(compileCommand)
 program.addCommand(languagesCommand)
+program.addCommand(templatesCommand)

@@ -72,7 +72,7 @@ describe('languagesCommand', () => {
     const subcommands = languagesCommand.commands
     expect(subcommands).toHaveLength(1)
     expect(subcommands[0].name()).toBe('list')
-    expect(subcommands[0].description()).toBe('List all supported languages')
+    expect(subcommands[0].description()).toBe('list all supported languages')
   })
 
   it('should call listLanguages when list subcommand is executed', () => {
