@@ -43,6 +43,6 @@ describe('CLI', () => {
     await import('./cli')
 
     // Check that parse was called
-    expect(program.parse).toHaveBeenCalledTimes(1)
+    expect(program.parse).toBeCalledTimes(1)
   })
 })
