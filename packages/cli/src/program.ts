@@ -31,6 +31,7 @@ import {
   newCommand,
   templatesCommand,
 } from './commands'
+import { setVerboseLog } from './utils'
 
 export const program = new Command()
 
@@ -46,6 +47,10 @@ program
   .name('yamlresume')
   .description(['YAMLResume — Resume as Code in YAML', banner].join('\n'))
   .version(packageJson.version)
+  .option('-v, --verbose', 'verbose output')
+  .hook('preAction', (thisCommand) => {
+    setVerboseLog(thisCommand.opts().verbose)
+  })
 
 program.addCommand(newCommand)
 program.addCommand(buildCommand)
