@@ -35,23 +35,31 @@ import {
 /**
  * A zod schema for basics.
  */
-export const basicsSchema = z
-  .object({
-    basics: z
-      .object({
-        // required fields
-        name: nameSchema('name'),
+export const basicsSchema = z.object({
+  basics: z.object(
+    {
+      // required fields
+      name: nameSchema('name'),
 
-        // optional fields
-        email: emailSchema.optional(),
-        headline: sizedStringSchema('headline', 8, 128).optional(),
-        phone: phoneSchema.optional(),
-        summary: summarySchema.optional(),
-        url: urlSchema.optional(),
-      })
-      .optional(),
-  })
-  .refine((data) => data.basics, {
-    message: 'basics is required.',
-    path: ['basics'],
-  })
+      // optional fields
+      email: emailSchema.optional(),
+      headline: sizedStringSchema('headline', 8, 128).optional(),
+      phone: phoneSchema.optional(),
+      summary: summarySchema.optional(),
+      url: urlSchema.optional(),
+    },
+    {
+      error: (issue) => {
+        if (issue.input === undefined) {
+          return {
+            message: 'basics is required.',
+          }
+        }
+
+        return {
+          message: issue.message,
+        }
+      },
+    }
+  ),
+})
