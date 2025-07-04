@@ -25,10 +25,7 @@
 import { z } from 'zod/v4'
 
 import { joinNonEmptyString } from '@/utils'
-import {
-  fontSizeOptionSchema,
-  fontspecNumbersOptionSchema,
-} from '../primitives'
+import { fontSizeOptionSchema } from '../primitives'
 
 /**
  * A zod schema for validating typography configuration.
@@ -40,11 +37,6 @@ export const typographySchema = z.object({
   typography: z
     .object({
       fontSize: fontSizeOptionSchema.optional(),
-      fontspec: z
-        .object({
-          numbers: fontspecNumbersOptionSchema.optional(),
-        })
-        .optional(),
     })
     .optional()
     .meta({
@@ -52,7 +44,7 @@ export const typographySchema = z.object({
       description: joinNonEmptyString(
         [
           'The typography section contains font settings,',
-          'including font size and number styling options.',
+          'including font size options.',
         ],
         ' '
       ),

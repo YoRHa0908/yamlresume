@@ -24,7 +24,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { FONTSPEC_NUMBERS_OPTIONS, FONT_SIZE_OPTIONS } from '@/models'
+import { FONT_SIZE_OPTIONS } from '@/models'
 import { optionSchemaMessage } from '../primitives'
 import { expectSchemaMetadata, validateZodErrors } from '../utils'
 import { typographySchema } from './typography'
@@ -42,21 +42,7 @@ describe('typographySchema', () => {
       },
       {
         typography: {
-          fontspec: { numbers: FONTSPEC_NUMBERS_OPTIONS[0] },
-        },
-      },
-      {
-        typography: {
           fontSize: '12pt',
-          fontspec: {
-            numbers: FONTSPEC_NUMBERS_OPTIONS[0],
-          },
-        },
-      },
-      {
-        typography: {
-          fontSize: '12pt',
-          fontspec: {},
         },
       },
     ]
@@ -80,35 +66,6 @@ describe('typographySchema', () => {
               properties: {
                 fontSize: {
                   errors: [optionSchemaMessage(FONT_SIZE_OPTIONS, 'font size')],
-                },
-              },
-            },
-          },
-        },
-      },
-      {
-        typography: {
-          fontSize: '12pt',
-          fontspec: { numbers: 'invalid' },
-        },
-        error: {
-          errors: [],
-          properties: {
-            typography: {
-              errors: [],
-              properties: {
-                fontspec: {
-                  errors: [],
-                  properties: {
-                    numbers: {
-                      errors: [
-                        optionSchemaMessage(
-                          FONTSPEC_NUMBERS_OPTIONS,
-                          'fontspec numbers'
-                        ),
-                      ],
-                    },
-                  },
                 },
               },
             },
