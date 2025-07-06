@@ -40,21 +40,24 @@ export const usernameSchema = sizedStringSchema('username', 2, 64).meta({
 })
 
 /**
+ * A zod schema for a profile item.
+ */
+export const profileItemSchema = z.object({
+  // required fields
+  network: networkOptionSchema,
+  username: usernameSchema,
+
+  // optional fields
+  url: urlSchema.nullish(),
+})
+
+/**
  * A zod schema for profiles.
  */
 export const profilesSchema = z.object({
   profiles: z
-    .array(
-      z.object({
-        // required fields
-        network: networkOptionSchema,
-        username: usernameSchema,
-
-        // optional fields
-        url: urlSchema.optional(),
-      })
-    )
-    .optional()
+    .array(profileItemSchema)
+    .nullish()
     .meta({
       title: 'Profiles',
       description: joinNonEmptyString(
