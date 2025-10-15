@@ -30,7 +30,11 @@ import type { Resume } from '@/models'
  */
 export interface CodeGenerationContext {
   /** Typography settings from the resume layout. */
-  typography?: Resume['layout']['typography']
+  typography?: Resume['layouts'] extends Array<infer T>
+    ? T extends { typography?: infer U }
+      ? U
+      : never
+    : never
 }
 
 /**
