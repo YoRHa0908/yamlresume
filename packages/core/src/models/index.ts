@@ -23,5 +23,6 @@
  */
 
 export * from './country'
+export * from './options'
 export * from './resume'
 export * from './types'
