@@ -35,7 +35,11 @@ describe('LatexTemplateSchema', () => {
   })
 
   it('should validate a template if it is valid', () => {
-    const tests = [{}, { template: LATEX_TEMPLATE_OPTIONS[0] }]
+    const tests = [
+      {},
+      { template: LATEX_TEMPLATE_OPTIONS[0] },
+      { template: null },
+    ]
 
     for (const template of tests) {
       expect(LatexTemplateSchema.parse(template)).toStrictEqual(template)
@@ -50,7 +54,9 @@ describe('LatexTemplateSchema', () => {
           errors: [],
           properties: {
             template: {
-              errors: [optionSchemaMessage(LATEX_TEMPLATE_OPTIONS, 'template')],
+              errors: [
+                optionSchemaMessage(LATEX_TEMPLATE_OPTIONS, 'LaTeX template'),
+              ],
             },
           },
         },

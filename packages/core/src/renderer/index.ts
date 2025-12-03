@@ -22,6 +22,7 @@
  * IN THE SOFTWARE.
  */
 
+export { HtmlRenderer } from './html'
 export {
   ModerncvBankingRenderer,
   ModerncvCasualRenderer,

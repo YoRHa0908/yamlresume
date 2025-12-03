@@ -33,6 +33,7 @@ import type {
   ParagraphNode,
   TextNode,
 } from '@/compiler/ast'
+import type { LatexLayout } from '@/models'
 import { escapeLatex } from '@/utils'
 import type { CodeGenerationContext, CodeGenerator } from './interface'
 
@@ -201,7 +202,9 @@ function applyMarkToText(
     case 'italic':
       return `\\textit{${text}}`
     case 'link': {
-      const shouldUnderline = context?.typography?.links?.underline ?? false
+      const shouldUnderline =
+        (context?.typography as LatexLayout['typography'])?.links?.underline ??
+        false
       if (shouldUnderline) {
         return `\\href{${mark.attrs.href}}{\\underline{${text}}}`
       }
