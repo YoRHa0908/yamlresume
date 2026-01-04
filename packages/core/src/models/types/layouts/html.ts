@@ -34,6 +34,14 @@ type HtmlTypography = {
 }
 
 /**
+ * Defines advanced HTML configuration options.
+ */
+type HtmlAdvanced = {
+  /** Whether to show icons for links and profiles. */
+  showIcons?: boolean
+}
+
+/**
  * HTML layout configuration.
  *
  * Defines the structure for HTML-specific layout settings including
@@ -47,4 +55,6 @@ export type HtmlLayout = {
   typography?: HtmlTypography
   /** Defines section customization settings. */
   sections?: Sections
+  /** Defines advanced configuration options. */
+  advanced?: HtmlAdvanced
 }
