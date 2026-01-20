@@ -32,4 +32,5 @@ export type { HtmlLayout, LatexLayout, LayoutEngine, MarkdownLayout }
 /**
  * Array of layout items supporting multiple output formats.
  */
-export type Layouts = (LatexLayout | MarkdownLayout | HtmlLayout)[]
+export type Layout = LatexLayout | MarkdownLayout | HtmlLayout
+export type Layouts = Layout[]
